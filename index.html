@@ -1,0 +1,155 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Video Learning Platform</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-hero">
+      <div>
+        <p class="eyebrow">Online Learning Portal</p>
+        <h1>Online Video Learning Platform</h1>
+        <p>Secure access for students and admins to watch video lessons, manage courses, complete course-based quizzes, and track progress.</p>
+        <div class="auth-badges">
+          <span>Video Lessons</span>
+          <span>Course Quizzes</span>
+          <span>Progress Tracking</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="active" id="studentTab" onclick="switchLoginTab('student')">Student Login</button>
+        <button id="adminTab" onclick="switchLoginTab('admin')">Admin Login</button>
+      </div>
+
+      <div id="studentLoginPanel" class="auth-form-panel active">
+        <h2>Student Portal</h2>
+        <p>Login to access your dashboard, courses, videos, and quizzes.</p>
+        <label for="loginEmail">Student Email</label>
+        <input type="email" id="loginEmail" placeholder="student@example.com">
+        <label for="loginPassword">Student Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter student password">
+        <button class="primary full-button" onclick="loginUser('student')">Login As Student</button>
+        <button class="secondary full-button" onclick="showRegisterPanel()">Create Student Account</button>
+      </div>
+
+      <div id="adminLoginPanel" class="auth-form-panel">
+        <h2>Admin Portal</h2>
+        <p>Login to upload and manage learning content.</p>
+        <label for="adminEmail">Admin Email</label>
+        <input type="email" id="adminEmail" placeholder="admin@csdepartment.com">
+        <label for="adminPassword">Admin Password</label>
+        <input type="password" id="adminPassword" placeholder="Enter admin password">
+        <button class="primary full-button" onclick="loginUser('admin')">Login As Admin</button>
+        <p class="hint">Default admin: admin@csdepartment.com / admin123</p>
+      </div>
+
+      <div id="registerPanel" class="auth-form-panel">
+        <h2>Student Registration</h2>
+        <p>Create your student account for the learning platform.</p>
+        <label for="registerName">Full Name</label>
+        <input type="text" id="registerName" placeholder="Enter your full name">
+        <label for="registerEmail">Email Address</label>
+        <input type="email" id="registerEmail" placeholder="Enter your email">
+        <label for="registerPassword">Password</label>
+        <input type="password" id="registerPassword" placeholder="Create a password">
+        <button class="primary full-button" onclick="registerUser()">Create Student Account</button>
+        <button class="secondary full-button" onclick="switchLoginTab('student')">Back To Login</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell locked" id="appShell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">VL</div>
+        <div>
+          <h1>VideoLearn</h1>
+          <p>Learning Platform</p>
+        </div>
+      </div>
+      <nav class="side-nav">
+        <button onclick="showSection('dashboard')" data-nav="dashboard">Dashboard</button>
+        <button onclick="showSection('courses')" data-nav="courses">Courses</button>
+        <button onclick="showSection('lesson')" data-nav="lesson">Watch Lesson</button>
+        <button onclick="showSection('quiz')" data-nav="quiz">Course Quiz</button>
+        <button onclick="showSection('admin')" data-nav="admin">Admin Studio</button>
+      </nav>
+      <button class="logout-button" onclick="logoutUser()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Online Learning Portal</p>
+          <h2>Online Video Learning Platform</h2>
+        </div>
+        <div class="user-chip" id="userChip">Guest</div>
+      </header>
+
+      <section id="dashboard" class="page active">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Learning overview</p>
+            <h2>Dashboard</h2>
+            <p id="welcomeText">Welcome. Continue your learning here.</p>
+          </div>
+          <button class="secondary" onclick="showSection('courses')">Browse Courses</button>
+        </div>
+        <div class="dashboard-hero">
+          <div>
+            <p class="eyebrow">Welcome back</p>
+            <h3>Your Learning Command Center</h3>
+            <p>Continue watching lessons, complete assessments, and monitor your activity.</p>
+          </div>
+          <button class="primary" onclick="showSection('courses')">Continue Learning</button>
+        </div>
+        <div class="stats-grid">
+          <article><span>Completed Lessons</span><strong id="progressNumber">0</strong><p id="progressText">You have completed 0 lesson(s).</p></article>
+          <article><span>Active Course</span><strong id="currentCourseText">No course opened yet.</strong><p>Your current learning focus appears here.</p></article>
+          <article><span>Latest Quiz Score</span><strong id="scoreText">No quiz yet.</strong><p>Your most recent assessment result.</p></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="dashboard-card wide-card"><h3>Learning Path</h3><div class="path-list"><span>1. Open a course</span><span>2. Watch lesson video</span><span>3. Mark progress</span><span>4. Take quiz</span></div></article>
+          <article class="dashboard-card"><h3>Platform Features</h3><p>Role-based access, video playlist, progress tracking, course quiz, and database-backed results.</p></article>
+        </div>
+      </section>
+
+      <section id="courses" class="page">
+        <div class="page-heading"><div><p class="eyebrow">Course library</p><h2>Learning Courses</h2><p>Search, open, and watch video lessons.</p></div><input class="search-box" id="courseSearch" type="search" placeholder="Search courses" oninput="filterCourses()"></div>
+        <div id="courseList" class="course-grid"></div>
+      </section>
+
+      <section id="lesson" class="page">
+        <div class="watch-layout">
+          <div class="watch-main">
+            <div class="video-box"><iframe id="lessonVideo" src="https://www.youtube.com/embed/UB1O30fR-EE" title="Lesson video" allowfullscreen></iframe></div>
+            <div class="lesson-actions"><button class="secondary" onclick="previousCourse()">Back</button><button class="primary" onclick="markComplete()">Mark Complete</button><button class="secondary" onclick="showSection('quiz')">Take Course Quiz</button><button class="secondary" onclick="nextCourse()">Next</button></div>
+            <h2 id="lessonTitle">Select a course to begin</h2><p id="lessonDescription">Open a course from the library or playlist to watch its lecture video.</p>
+          </div>
+          <aside class="playlist-panel"><div class="playlist-header"><h3>Course Playlist</h3><span id="playlistCount">0 lessons</span></div><div id="playlistList"></div></aside>
+        </div>
+      </section>
+
+      <section id="quiz" class="page">
+        <div class="page-heading"><div><p class="eyebrow">Course assessment</p><h2 id="quizTitle">Course Quiz</h2><p id="quizIntro">Open a course first to load its unique quiz questions.</p></div><button class="secondary" onclick="showSection('lesson')">Back To Lesson</button></div>
+        <div id="quizContainer" class="quiz-list"></div>
+        <div class="quiz-submit-row"><button class="primary" onclick="checkQuiz()">Submit Quiz</button><button class="secondary" onclick="resetQuizAnswers()">Clear Answers</button></div>
+      </section>
+
+      <section id="admin" class="page">
+        <div class="admin-layout">
+          <div class="form-card"><p class="eyebrow">Admin studio</p><h2>Upload Course</h2><p>Only admin accounts can add courses and video links.</p><label for="courseTitle">Course Title</label><input type="text" id="courseTitle" placeholder="Example: Data Structures and Algorithms"><label for="videoLink">Video Link</label><input type="text" id="videoLink" placeholder="Paste YouTube video link"><label for="courseDescription">Course Description</label><textarea id="courseDescription" placeholder="Enter course description"></textarea><div class="button-row"><button class="primary" onclick="saveCourse()">Save Course</button><button class="secondary" onclick="clearCourses()">Reset Courses</button></div></div>
+          <div class="info-panel"><h3>Suggested Courses</h3><p>Data Structures, Database Systems, Computer Networks, Software Engineering, Operating Systems, Artificial Intelligence, Web Development, Cybersecurity.</p></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
